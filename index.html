@@ -2,7 +2,7 @@
 <html lang="tr" data-yer="ust">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-850zvUwXAQ1hO92Oug15taLy+eYfjkK8gpBRAYciNNA=' 'sha256-aIyYehchE1ItU99qDIpFwc00rC7fSjaRxEzMG8NEAIE=' 'sha256-aExEv1MFI5BYqnp7dIjN0Pt4+KohB5ZtFyVdawaBl10=' 'sha256-lQL3p/kEH6aeyzOdizWQRU9eRBRUEoXmYDyDnk3TmXo=' 'sha256-r2WaLZKby3Sz9DNsHqaIexXiPry8/kIVd8Sleepf9T0=' 'sha256-HGIZgSFeHFFXcji4zUEniCIjqSKJKJ9prsce0r3DhsE=' 'sha256-DgJXR4vy8ysjMK2umyxTpPPiEF0Xlas0VZ8CSTqLoy0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-850zvUwXAQ1hO92Oug15taLy+eYfjkK8gpBRAYciNNA=' 'sha256-aIyYehchE1ItU99qDIpFwc00rC7fSjaRxEzMG8NEAIE=' 'sha256-aExEv1MFI5BYqnp7dIjN0Pt4+KohB5ZtFyVdawaBl10=' 'sha256-lQL3p/kEH6aeyzOdizWQRU9eRBRUEoXmYDyDnk3TmXo=' 'sha256-r2WaLZKby3Sz9DNsHqaIexXiPry8/kIVd8Sleepf9T0=' 'sha256-+dkbqwR3SKKWWCBtKhr2lTQrhavNycjjoKqdpxPX0I4=' 'sha256-DgJXR4vy8ysjMK2umyxTpPPiEF0Xlas0VZ8CSTqLoy0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alper Bora | 1-1 Shopify danışmanlığı</title>
 <meta name="description" content="Alper Bora ile 1-1 Shopify danışmanlığı başvuru formu.">
@@ -1061,7 +1061,7 @@ function yerles(){
   var p = b0.querySelector(".alt"), genis = cer.clientWidth>=700, sol = genis ? p.getBoundingClientRect().left-cer.getBoundingClientRect().left-14 : 0;
   var w = genislik(), y = ustu(p)+p.offsetHeight, b = Math.max(60,bosluk()); if(w===eskiW && b===eskiH && y===ust) return; W = eskiW = w; h = eskiH = b; ust = y;
   el.style.left = sol+"px"; el.style.right = "auto"; el.style.width = W+"px"; el.style.top = ust+"px"; el.style.height = h+"px";
-  var e = kartEni(W), kb, hn; C.yerles(W, kis(h*.8,.76*e,.88*e)+22); kb = pnl.offsetHeight; S = Math.min(1,(h-2*PAY)/kb); el.style.visibility = S<.45 ? "hidden" : ""; hn = h/S;
+  var e = kartEni(W), kb, hn; C.yerles(W, kis(h*.8,.76*e,.88*e)+22); kb = pnl.offsetHeight; S = Math.min(1,(h-2*PAY)/kb); el.style.opacity = S<.45 ? "0" : ""; hn = h/S;
   olcek.style.width = W+"px"; olcek.style.marginLeft = -W/2+"px"; olcek.style.height = hn+"px"; olcek.style.transform = S<1 ? "scale("+S.toFixed(4)+")" : "none";
   pnl.style.top = (PAY/S+(hn-2*PAY/S-kb)*.3).toFixed(1)+"px";
   var u = Math.min(W-28,432)/519, H = 137*u, ara = 149.5*u, yer = hn-2*PAY/S-13, tam = yer>=2*ara+H+40 ? 3 : yer>=ara+H ? 2 : 1;
@@ -1127,7 +1127,7 @@ function bastan(r){
 }
 document.addEventListener("ses-acildi",function(){ if(!az && !b0.hidden && (+kok.dataset.adim||0)===0) bastan(1) });
 sigdir();
-if((+kok.dataset.adim||0)===0){ if(az){ el.classList.add("hazir"); sabit() } else { yerles(); setTimeout(function(){ if(!oynar && !$("kapi") && !b0.hidden && !tur) bastan(1) },60) } }
+if((+kok.dataset.adim||0)===0){ if(az){ el.classList.add("hazir"); sabit() } else { yerles(); setTimeout(function(){ if(!oynar && !document.querySelector("#kapi:not(.git)") && !b0.hidden && !tur) bastan(1) },60) } }
 })();
 </script>
 <script>// Son ekrandaki kanıt hikâyesi. Başvuru gidince onay görünür, 2 sn sonra kanıtlar Instagram öne çıkanı gibi tam ekran akar.
