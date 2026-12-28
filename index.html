@@ -2,7 +2,7 @@
 <html lang="tr" data-yer="ust">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-850zvUwXAQ1hO92Oug15taLy+eYfjkK8gpBRAYciNNA=' 'sha256-aIyYehchE1ItU99qDIpFwc00rC7fSjaRxEzMG8NEAIE=' 'sha256-aExEv1MFI5BYqnp7dIjN0Pt4+KohB5ZtFyVdawaBl10=' 'sha256-lQL3p/kEH6aeyzOdizWQRU9eRBRUEoXmYDyDnk3TmXo=' 'sha256-r2WaLZKby3Sz9DNsHqaIexXiPry8/kIVd8Sleepf9T0=' 'sha256-+dkbqwR3SKKWWCBtKhr2lTQrhavNycjjoKqdpxPX0I4=' 'sha256-DgJXR4vy8ysjMK2umyxTpPPiEF0Xlas0VZ8CSTqLoy0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-850zvUwXAQ1hO92Oug15taLy+eYfjkK8gpBRAYciNNA=' 'sha256-aIyYehchE1ItU99qDIpFwc00rC7fSjaRxEzMG8NEAIE=' 'sha256-xeE2aV3/uikyNCpUwsv9CtfasroUAnAMStoHcp5R7JY=' 'sha256-lQL3p/kEH6aeyzOdizWQRU9eRBRUEoXmYDyDnk3TmXo=' 'sha256-r2WaLZKby3Sz9DNsHqaIexXiPry8/kIVd8Sleepf9T0=' 'sha256-+dkbqwR3SKKWWCBtKhr2lTQrhavNycjjoKqdpxPX0I4=' 'sha256-DgJXR4vy8ysjMK2umyxTpPPiEF0Xlas0VZ8CSTqLoy0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alper Bora | 1-1 Shopify danışmanlığı</title>
 <meta name="description" content="Alper Bora ile 1-1 Shopify danışmanlığı başvuru formu.">
@@ -547,8 +547,10 @@ textarea.kutu.kisa{height:112px}
     try{ ilk = !localStorage.getItem("ab_"+olay); if(!ilk && localStorage.getItem(isaret)) return; localStorage.setItem("ab_"+olay,"1"); localStorage.setItem(isaret,"1") }catch(e){}
     try{ fetch(ADRES,{method:"POST",body:JSON.stringify({olay:olay,t:AB.t,k:kaynak,ab:ilk}),keepalive:true}).catch(function(){}) }catch(e){}
   }
-  say("acti");
-  $("basla").addEventListener("click",function(){ say("basladi"); goster(1,true) });
+  var acildi = false;
+  function acti(e){ if(acildi || (e && !e.isTrusted)) return; acildi = true; say("acti") }
+  ["pointerdown","touchstart","keydown"].forEach(function(o){ window.addEventListener(o,acti,{capture:true,passive:true}) });
+  $("basla").addEventListener("click",function(){ acti(); say("basladi"); goster(1,true) });
   $("geri").addEventListener("click",function(){ if(!gonderiliyor && adim>0){ if(history.state && history.state.n===adim) history.back(); else goster(adim-1,true) } });
 
   function yabanci(s){ s = String(s).replace(/[^\d+]/g,"").replace(/^00/,"+"); return s[0]==="+" && s.indexOf("+90")!==0 ? s : "" }
