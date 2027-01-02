@@ -2,7 +2,7 @@
 <html lang="tr" data-yer="ust" data-adim="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c1XUWoKxdu4Dh41L9gf75823kSsfOWEYjmi82mMAIrk=' 'sha256-cDK4GU8AWILQDuDS0xEOywTRnbsKDNkXwo7zGaXOEek=' 'sha256-FNF1fS+vxHRoynhu65pk0v2zXvuW4TxKYyCjUboI2XI=' 'sha256-uxPwWUPVFxDzhiD2vkH8wxWiYo+VmREV6tvN2qrZUFg=' 'sha256-bA1VxTP/+kZEs310nJJi2SuK+ob69Bn1tziaIpxr49E=' 'sha256-l17kyflk24XvlqEHJBxuxjgni2qcRHeEzSbPMIFeVi4=' https://connect.facebook.net; style-src 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c1XUWoKxdu4Dh41L9gf75823kSsfOWEYjmi82mMAIrk=' 'sha256-5SSJBJMxXbQnidh7DXIZ8UWPtmaIp7B/pBZJXY8bJAw=' 'sha256-FNF1fS+vxHRoynhu65pk0v2zXvuW4TxKYyCjUboI2XI=' 'sha256-uxPwWUPVFxDzhiD2vkH8wxWiYo+VmREV6tvN2qrZUFg=' 'sha256-bA1VxTP/+kZEs310nJJi2SuK+ob69Bn1tziaIpxr49E=' 'sha256-l17kyflk24XvlqEHJBxuxjgni2qcRHeEzSbPMIFeVi4=' https://connect.facebook.net; style-src 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src data:; media-src data: blob:; connect-src data: https://script.google.com https://script.googleusercontent.com https://www.facebook.com https://connect.facebook.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alper Bora | 1-1 Shopify danışmanlığı</title>
 <meta name="description" content="Alper Bora ile 1-1 Shopify danışmanlığı başvuru formu.">
@@ -274,7 +274,9 @@ section[data-adim='1'] .sure{margin-top:8px;font-size:13px}
 (function(f){
   if(f.fbq || navigator.webdriver) return; var n = f.fbq = function(){ n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments) };
   f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-  var s = document.createElement("script"); s.async = true; s.src = "https://connect.facebook.net/tr_TR/fbevents.js"; document.head.appendChild(s);
+  var s = document.createElement("script"); s.async = true; s.src = "https://connect.facebook.net/tr_TR/fbevents.js"; 
+  var ek=function(){ if(!s.parentNode) document.head.appendChild(s) }, bos=function(){ setTimeout(function(){ f.requestIdleCallback ? requestIdleCallback(ek,{timeout:1500}) : ek() },700) };
+  if(document.readyState==="complete") bos(); else f.addEventListener("load",bos);
   var ID = "1170721535718402"; n("set","autoConfig",false,ID); n("init",ID); n("track","PageView");
   f.OLC = function(a, kimlik){ if(a==="s1") n("trackCustom","TecrubeSecti"); else if(a==="s2") n("trackCustom","SermayeSecti"); else if(a==="basvurdu") n("track","Lead",{},{eventID:kimlik}) };
 })(window);
